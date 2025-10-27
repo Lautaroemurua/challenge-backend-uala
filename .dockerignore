@@ -1,0 +1,31 @@
+# Editor
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Testing
+coverage/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation (keep in image if needed)
+# README.md
+# ARCHITECTURE.md
