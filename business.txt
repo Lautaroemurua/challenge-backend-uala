@@ -1,0 +1,87 @@
+# Assumptions de Negocio
+
+## Autenticación y Seguridad
+
+1. **No hay autenticación**: Todos los usuarios son válidos y confiables
+2. **User ID por header**: Se envía el identificador del usuario en el header `x-user-id`
+3. **Sin sesiones**: No es necesario manejar tokens, cookies ni sesiones
+4. **Sin roles**: Todos los usuarios tienen los mismos permisos
+
+## Funcionalidad de Tweets
+
+1. **Límite de caracteres**: Los tweets tienen un máximo de 280 caracteres
+2. **Sin edición**: Los tweets no pueden ser editados después de publicados
+3. **Sin eliminación**: Los tweets no pueden ser eliminados
+4. **Sin respuestas**: No hay sistema de replies o hilos
+5. **Sin likes/retweets**: Solo publicación y visualización
+6. **Sin multimedia**: Solo texto plano, sin imágenes, videos o links
+7. **Sin hashtags**: No hay procesamiento de hashtags ni menciones
+
+## Sistema de Follow
+
+1. **Follow unidireccional**: Seguir a alguien no implica ser seguido de vuelta
+2. **Sin notificaciones**: No hay sistema de notificaciones cuando alguien te sigue
+3. **Sin listas de followers**: Solo se expone la lista de "following"
+4. **Sin unfollows**: No se implementó la funcionalidad de dejar de seguir
+5. **Auto-follow prohibido**: Un usuario no puede seguirse a sí mismo
+6. **Follow duplicado**: No se puede seguir dos veces al mismo usuario
+
+## Timeline
+
+1. **Solo tweets de seguidos**: El timeline muestra solo tweets de usuarios que sigues
+2. **Ordenamiento cronológico**: Los tweets se muestran del más reciente al más antiguo
+3. **Sin tweets propios**: El timeline no incluye tus propios tweets
+4. **Límite por defecto**: 50 tweets por request (configurable)
+5. **Sin paginación**: No hay cursor ni offset para navegar el timeline
+6. **Sin filtros**: No hay forma de filtrar por fecha, usuario, o contenido
+7. **Sin recomendaciones**: No hay algoritmo de recomendación, solo cronológico
+
+## Performance y Escalabilidad
+
+1. **Optimizado para lecturas**: El diseño prioriza velocidad en queries de timeline
+2. **Índices en memoria**: Se mantienen índices para acelerar búsquedas
+3. **Sin rate limiting**: No hay límites de requests por usuario
+4. **Sin cache distribuido**: La implementación actual es in-memory (producción usaría Redis)
+
+## Datos y Persistencia
+
+1. **In-memory storage**: Los datos se pierden al reiniciar el servidor
+2. **Sin backups**: No hay persistencia a disco
+3. **IDs únicos**: Los IDs se generan con UUID v4
+4. **Sin soft deletes**: No hay concepto de datos eliminados lógicamente
+
+## API y Validaciones
+
+1. **JSON únicamente**: La API solo acepta y responde JSON
+2. **Validación básica**: Se validan campos requeridos y tipos de datos
+3. **Mensajes de error simples**: Errores con mensajes descriptivos pero sin códigos
+4. **Sin versionado de API**: La API no tiene versionado (v1, v2, etc.)
+5. **Sin CORS configurado**: Requeriría configuración adicional para frontend
+
+## Usuarios
+
+1. **Usuarios pre-existentes**: Se asume que los usuarios ya existen en el sistema
+2. **IDs conocidos**: El cliente debe conocer los IDs de los usuarios
+3. **Sin búsqueda de usuarios**: No hay endpoint para buscar usuarios por nombre
+4. **Sin perfiles**: No hay información adicional del usuario más allá del username
+5. **Username único**: No se valida unicidad del username (puede haber duplicados)
+
+## Concurrencia
+
+1. **Sin locks**: No hay manejo de concurrencia para operaciones simultáneas
+2. **Sin transacciones**: Las operaciones no son atómicas
+3. **Eventual consistency**: En un sistema distribuido, aceptamos consistencia eventual
+
+## Monitoreo y Observabilidad
+
+1. **Logs básicos**: Solo console.log para eventos principales
+2. **Sin métricas**: No hay sistema de métricas (Prometheus, etc.)
+3. **Sin tracing**: No hay distributed tracing
+4. **Health check simple**: Solo verifica que el servidor responde
+
+## Limitaciones Conocidas
+
+1. **Escalabilidad vertical**: La versión actual escala solo verticalmente (más RAM)
+2. **Single point of failure**: Un solo servidor, sin redundancia
+3. **Sin backpressure**: No hay control de carga si hay demasiados requests
+4. **Memory leaks potenciales**: Sin límite en el tamaño de los repositorios in-memory
